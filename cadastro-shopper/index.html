@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopper — Cadastro</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+</head>
+<body data-template-id="__page-root" style="background: rgb(255, 250, 243);">
+  <main class="shoper-shell" aria-labelledby="page-title">
+    <section class="form-card" aria-label="Entrada Shoper">
+      <div data-template-id="form-panel" class="canva-panel form-side" style="background: rgb(255, 255, 255);">
+        <header>
+          <div data-template-id="brand-mark" class="canva-banner brand-mark mb-8" style="background: rgb(242, 100, 76); color: rgb(255, 255, 255);">
+            <i data-lucide="shopping-bag" aria-hidden="true" style="width:21px;height:21px;"></i>
+          </div>
+          <p data-template-id="eyebrow" class="canva-text mb-3 text-sm font-bold uppercase tracking-[0.16em]" style="color: rgb(242, 100, 76); font-weight: 700; font-style: normal; font-size: 16px; letter-spacing: 0.1rem;">SEJA VOCÊ</p>
+          <h1 id="page-title" data-template-id="page-title" class="canva-text display-title mb-4 text-4xl font-semibold" style="color: rgb(32, 48, 45); font-weight: 700; font-style: normal; font-size: 32px;">Sua renda extra começa aqui.</h1>
+          <p data-template-id="page-description" class="canva-text mb-8 max-w-md leading-relaxed" style="color: rgb(90, 104, 99); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.55;">Venha ser um Shopper da nossa plataforma e descubra novas oportunidades.</p>
+        </header>
+        <form id="shopper-form" novalidate="">
+          <div class="space-y-5">
+            <div>
+              <label data-template-id="name-label" class="canva-text mb-2 block text-sm font-semibold" for="shopper-name" style="color: rgb(32, 48, 45); font-weight: 600; font-style: normal; font-size: 14px;">Como podemos te chamar?</label> <input id="shopper-name" class="field-input" type="text" required="" autocomplete="name" data-template-id="name-input" placeholder="Digite seu nome" style="font-weight: 400; font-style: normal; font-size: 16px;">
+            </div>
+            <div>
+              <label data-template-id="email-label" class="canva-text mb-2 block text-sm font-semibold" for="shopper-email" style="color: rgb(32, 48, 45); font-weight: 600; font-style: normal; font-size: 14px;">Seu melhor e-mail</label> <input id="shopper-email" class="field-input" type="email" required="" autocomplete="email" data-template-id="email-input" placeholder="voce@email.com" style="font-weight: 400; font-style: normal; font-size: 16px;">
+            </div>
+            <div>
+              <label data-template-id="phone-label" class="canva-text mb-2 block text-sm font-semibold" for="shopper-phone" style="color: rgb(32, 48, 45); font-weight: 600; font-style: normal; font-size: 14px;">Seu telefone ou WhatsApp</label> <input id="shopper-phone" class="field-input" type="tel" required="" autocomplete="tel" data-template-id="phone-input" placeholder="(00) 00000-0000" style="font-weight: 400; font-style: normal; font-size: 16px;">
+            </div>
+          </div>
+          <button data-template-id="submit-button" class="canva-button submit-button mt-7 flex w-full items-center justify-center gap-2 px-5 py-3 font-bold" type="submit" style="background: rgb(242, 100, 76); color: rgb(255, 255, 255);"> <span data-template-id="submit-button-text" class="canva-text" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Começar a explorar</span> <i data-lucide="arrow-right" aria-hidden="true" style="width:18px;height:18px;"></i> </button>
+        </form>
+        <section id="success-state" class="success-state hidden py-7 text-center" aria-live="polite">
+          <div class="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-full bg-[#d9eee5] text-[#176145]">
+            <i data-lucide="check" aria-hidden="true" style="width:28px;height:28px;"></i>
+          </div>
+          <h2 data-template-id="success-title" class="canva-text mb-2 text-2xl font-bold" style="color: rgb(32, 48, 45); font-weight: 700; font-style: normal; font-size: 24px;">Tudo certo!</h2>
+          <p data-template-id="success-description" class="canva-text mx-auto mb-6 max-w-sm leading-relaxed" style="color: rgb(90, 104, 99); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.5;">Seu perfil está pronto para descobrir produtos pensados para você.</p>
+          <button data-template-id="back-button" class="canva-button back-button rounded-xl px-5 py-3 font-bold" type="button" id="back-button" style="background: rgb(217, 238, 229); color: rgb(23, 97, 69); font-weight: 700; font-style: normal; font-size: 16px;">Voltar ao formulário</button>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+:root {
+  --ink: #17352a;
+  --leaf: #167154;
+  --cream: #fff9ed;
+  --orange: #ef8a32;
+  --line: #dfe8d9;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: "DM Sans", sans-serif; color: var(--ink); }
+button, input { font: inherit; }
+button:focus-visible, input:focus-visible {
+  outline: 3px solid #f3b545;
+  outline-offset: 3px;
+}
+
+.page-shell {
+  width: 100%;
+  min-height: calc(100 * min(var(--vh, 1vh), 1vh));
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 7% 2%, rgba(239,138,50,.16) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 96% 8%, rgba(22,113,84,.12) 0 1px, transparent 1.4px);
+  background-size: 22px 22px, 28px 28px;
+}
+
+.display-font { font-family: "Fraunces", Georgia, serif; }
+
+.market-card, .product-card {
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+
+.market-card:hover, .market-card:focus-within, .product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px rgba(23,53,42,.12);
+}
+
+.market-card.is-selected {
+  border-color: var(--leaf);
+  box-shadow: 0 0 0 3px rgba(22,113,84,.16), 0 16px 30px rgba(23,53,42,.12);
+}
+
+.purchase-panel { display: none; animation: reveal .4s ease both; }
+.purchase-panel.is-visible { display: grid; }
+
+.cart-empty, .cart-filled, .modal-step { display: none; }
+.cart-empty.is-visible, .cart-filled.is-visible, .modal-step.is-visible { display: block; }
+
+.address-choice.is-selected {
+  border-color: var(--leaf);
+  background: #e8f2e9;
+  box-shadow: 0 0 0 3px rgba(22,113,84,.14);
+}
+
+.cart-dock { position: sticky; top: 1rem; }
+.count-bubble { min-width: 1.4rem; height: 1.4rem; display: inline-flex; align-items: center; justify-content: center; }
+
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow-y: auto;
+  padding: 1rem;
+  background: rgba(13, 42, 31, .64);
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-backdrop.is-visible { display: flex; animation: fadeIn .22s ease both; }
+.modal-card { width: 100%; max-width: 520px; animation: reveal .3s ease both; }
+
+.route-map {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 1.3rem;
+  background:
+    linear-gradient(90deg, transparent 48%, rgba(255,255,255,.72) 48% 52%, transparent 52%),
+    linear-gradient(0deg, transparent 48%, rgba(255,255,255,.72) 48% 52%, transparent 52%),
+    #d8ecdb;
+  background-size: 95px 95px;
+}
+
+.route-line {
+  position: absolute;
+  left: 15%;
+  top: 52%;
+  width: 70%;
+  height: 8px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(90deg, #ef8a32 0 13px, transparent 13px 23px);
+}
+
+.map-start, .map-end, .motorcycle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.map-start { left: 10%; }
+.map-end { right: 8%; }
+.motorcycle {
+  left: 15%;
+  z-index: 2;
+  transition: left 8s linear;
+}
+
+.route-map.is-riding .motorcycle { left: 82%; }
+
+.pulse-dot {
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.cart-row + .cart-row { border-top: 1px dashed #c8d8cc; }
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(.9); opacity: .7; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+@media (max-width: 1023px) {
+  .cart-dock { position: static; }
+}

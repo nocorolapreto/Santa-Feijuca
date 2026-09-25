@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Clientes</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+</head>
+<body data-template-id="__page-root" style="background: rgb(18, 61, 53);">
+  <div class="app-shell">
+    <a href="#cadastro-form" class="sr-only sr-only-focusable rounded-md bg-white px-4 py-2 text-slate-900 focus:absolute focus:left-4 focus:top-4 focus:z-50"> Ir para o formulário </a>
+    <img data-template-id="delivery-corner-image" loading="lazy" class="canva-image pointer-events-none absolute left-0 top-1/2 z-0 h-[58%] w-[86%] -translate-y-1/2 rounded-r-[100%] object-cover object-center opacity-20 mix-blend-screen sm:h-[70%] sm:w-[52%]" aria-hidden="true" src="https://images.pexels.com/photos/6682787/pexels-photo-6682787.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Entregador uniformizado entregando uma encomenda nas mãos de um cliente sorridente em casa.">
+    <main class="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center justify-center gap-10 py-6 lg:flex-row lg:gap-16">
+      <header class="intro-block w-full max-w-md text-[#fffdf8] lg:max-w-sm lg:translate-x-6">
+        <div data-template-id="form-badge" class="canva-tag mb-5 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold tracking-wide" style="background: rgba(255, 253, 248, 0.14); color: rgb(255, 253, 248);"><i data-lucide="sparkles" aria-hidden="true" class="h-4 w-4"></i> <span data-template-id="form-badge-text" class="canva-text" style="color: rgb(255, 253, 248); font-weight: 600; font-style: normal; font-size: 14px;">Cadastro inicial</span>
+        </div>
+        <h1 data-template-id="form-title" class="canva-text mb-4 font-['Fraunces'] font-semibold leading-tight" style="color: rgb(255, 253, 248); font-weight: 700; font-style: normal; font-size: 32px;">Vamos conhecer você melhor.</h1>
+        <p data-template-id="form-subtitle" class="canva-text max-w-sm leading-relaxed" style="color: rgb(220, 232, 225); font-weight: 400; font-style: normal; font-size: 17px; line-height: 1.6;">Preencha seus dados básicos para que possamos cuidar do seu atendimento com mais atenção.</p>
+        <div class="mt-9 flex items-center gap-3 border-t border-white/20 pt-6">
+          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-[#ed6a4a] text-white"><i data-lucide="heart-handshake" aria-hidden="true" class="h-5 w-5"></i>
+          </div>
+          <p data-template-id="form-side-note" class="canva-text max-w-xs text-sm leading-relaxed" style="color: rgb(220, 232, 225); font-weight: 400; font-style: normal; font-size: 14px;">Leva menos de dois minutos para concluir.</p>
+        </div>
+      </header>
+      <section data-template-id="form-panel" class="canva-panel form-card w-full max-w-xl rounded-[1.5rem] p-6 sm:p-9" style="background: rgb(255, 253, 248);">
+        <div class="mb-7">
+          <h2 data-template-id="panel-title" class="canva-text mb-2 font-semibold" style="color: rgb(24, 49, 44); font-weight: 700; font-style: normal; font-size: 24px;">Seus dados</h2>
+          <p data-template-id="panel-description" class="canva-text leading-relaxed" style="color: rgb(102, 115, 111); font-weight: 400; font-style: normal; font-size: 15px;">Campos marcados são necessários para finalizar o cadastro.</p>
+        </div>
+        <form id="cadastro-form" novalidate="">
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div class="sm:col-span-2"><label data-template-id="nome-label" class="canva-text mb-2 block font-semibold" for="nome" style="color: rgb(24, 49, 44); font-weight: 600; font-style: normal; font-size: 15px;">Nome completo</label> <input id="nome" name="nome" type="text" autocomplete="name" required="" data-template-id="nome-input" class="canva-input field-control w-full rounded-xl bg-white px-4 py-3 text-[#18312c] placeholder:text-[#8b9692]" aria-describedby="nome-error" placeholder="Como você gostaria de ser chamado?" style="color: rgb(24, 49, 44); font-weight: 400; font-style: normal; font-size: 16px;">
+              <p id="nome-error" class="mt-1 hidden text-sm text-red-700" aria-live="polite"></p>
+            </div>
+            <div><label data-template-id="telefone-label" class="canva-text mb-2 block font-semibold" for="telefone" style="color: rgb(24, 49, 44); font-weight: 600; font-style: normal; font-size: 15px;">Telefone</label> <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required="" data-template-id="telefone-input" class="canva-input field-control w-full rounded-xl bg-white px-4 py-3 text-[#18312c] placeholder:text-[#8b9692]" aria-describedby="telefone-error" placeholder="(00) 00000-0000" style="color: rgb(24, 49, 44); font-weight: 400; font-style: normal; font-size: 16px;">
+              <p id="telefone-error" class="mt-1 hidden text-sm text-red-700" aria-live="polite"></p>
+            </div>
+            <div><label data-template-id="email-label" class="canva-text mb-2 block font-semibold" for="email" style="color: rgb(24, 49, 44); font-weight: 600; font-style: normal; font-size: 15px;">E-mail</label> <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required="" data-template-id="email-input" class="canva-input field-control w-full rounded-xl bg-white px-4 py-3 text-[#18312c] placeholder:text-[#8b9692]" aria-describedby="email-error" placeholder="voce@exemplo.com" style="color: rgb(24, 49, 44); font-weight: 400; font-style: normal; font-size: 16px;">
+              <p id="email-error" class="mt-1 hidden text-sm text-red-700" aria-live="polite"></p>
+            </div>
+            <div class="sm:col-span-2"><label data-template-id="endereco-label" class="canva-text mb-2 block font-semibold" for="endereco" style="color: rgb(24, 49, 44); font-weight: 600; font-style: normal; font-size: 15px;">Endereço</label> <textarea id="endereco" name="endereco" rows="3" autocomplete="street-address" required="" data-template-id="endereco-input" class="canva-input field-control w-full resize-y rounded-xl bg-white px-4 py-3 text-[#18312c] placeholder:text-[#8b9692]" aria-describedby="endereco-error" style="color: rgb(24, 49, 44); font-weight: 400; font-style: normal; font-size: 16px;">Rua, número, bairro, cidade e CEP</textarea>
+              <p id="endereco-error" class="mt-1 hidden text-sm text-red-700" aria-live="polite"></p>
+            </div>
+          </div>
+          <button id="submit-button" data-template-id="submit-button" type="submit" class="canva-button submit-button mt-7 flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 font-bold shadow-md focus:outline-none focus:ring-4 focus:ring-[#ed6a4a]/30" style="background: rgb(237, 106, 74); color: rgb(255, 255, 255);"> <i data-lucide="send" aria-hidden="true" class="h-5 w-5"></i> <span data-template-id="submit-button-text" class="canva-text" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Concluir cadastro</span> </button>
+          <p data-template-id="form-privacy-note" class="canva-text mt-4 text-center text-sm leading-relaxed" style="color: rgb(102, 115, 111); font-weight: 400; font-style: normal; font-size: 13px; line-height: 1.5;">Seus dados serão usados somente para o seu cadastro e atendimento.</p>
+          <div id="success-message" data-template-id="success-message" class="canva-banner status-message mt-5 hidden rounded-xl px-4 py-3" role="status" aria-live="polite" style="background: rgb(226, 243, 232); color: rgb(30, 104, 65);">
+            <div class="flex items-start gap-3"><i data-lucide="circle-check" aria-hidden="true" class="mt-0.5 h-5 w-5 shrink-0"></i>
+              <p data-template-id="success-message-text" class="canva-text leading-relaxed" style="color: rgb(30, 104, 65); font-weight: 500; font-style: normal; font-size: 15px;">Cadastro enviado com sucesso! Obrigado por compartilhar seus dados.</p>
+            </div>
+          </div>
+          <div id="error-message" data-template-id="error-message" class="canva-banner status-message mt-5 hidden rounded-xl px-4 py-3" role="alert" aria-live="assertive" style="background: rgb(253, 232, 227); color: rgb(156, 43, 32);">
+            <div class="flex items-start gap-3"><i data-lucide="circle-alert" aria-hidden="true" class="mt-0.5 h-5 w-5 shrink-0"></i>
+              <p data-template-id="error-message-text" class="canva-text leading-relaxed" style="color: rgb(156, 43, 32); font-weight: 500; font-style: normal; font-size: 15px;">Não foi possível enviar agora. Confira os campos e tente novamente.</p>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+    <footer class="relative z-10 mx-auto mt-4 w-full max-w-5xl text-center">
+      <p data-template-id="footer-text" class="canva-text text-xs tracking-wide" style="color: rgb(184, 203, 194); font-weight: 400; font-style: normal; font-size: 12px; letter-spacing: 0.04rem;">Cadastro simples, atendimento mais próximo.</p>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
