@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Santa Feijuca Salvador — Para comer rezando!</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- =========================================================
+       SEÇÃO 1: BARRA FIXA DO TOPO + MENU BURGER (3 TRACINHOS)
+       ========================================================= -->
+  <header class="barra-topo">
+    <div class="container barra-conteudo">
+      
+      <a href="#abertura" class="logo-topo">
+        <div class="mini-selo-logo">
+          <img src="img/logo-nome.jfif" alt="Santa Feijuca" onerror="if(!this.dataset.tentouPng){this.dataset.tentouPng='1';this.src='img/logo-nome.png';}else if(!this.dataset.tentouJpg){this.dataset.tentouJpg='1';this.src='img/logo-nome.jpg';}else{this.style.display='none';}">
+          <span>SF</span>
+        </div>
+        <div class="texto-logo-topo">
+          <strong>Santa Feijuca</strong>
+          <span>Para comer rezando!</span>
+        </div>
+      </a>
+
+      <!-- Apenas os 3 tracinhos, sem quadrado/caixa -->
+      <button class="btn-burger" id="btn-burger" onclick="alternarMenu()" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+
+    <nav class="menu-dropdown" id="menu-dropdown">
+      <div class="container menu-dropdown-links">
+        <a href="#abertura" onclick="alternarMenu()">Início</a>
+        <a href="#entrada" onclick="alternarMenu()">A Casa</a>
+        <a href="#cardapio" onclick="alternarMenu()">Cardápio</a>
+        <a href="#funcionamento" onclick="alternarMenu()">Funcionamento</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       SEÇÃO 2: TELA DE ABERTURA COM CARROSSEL + PARALLAX
+       ========================================================= -->
+  <section class="tela-abertura" id="abertura">
+    <!-- Fundo em Carrossel com Parallax (3 slides provisórios) -->
+    <div class="carrossel-parallax" id="carrossel-parallax">
+      <div class="carrossel-trilho" id="carrossel-trilho">
+
+        <!-- SLIDE 1: ROXO (Essência e tempero) -->
+        <div class="slide-item slide-roxo">
+          <div class="slide-conteudo">
+            <span class="slide-rotulo">Slide 01 • Essência</span>
+            <h2>Dendê não é só tempero, dendê é a essência da cozinha.</h2>
+          </div>
+        </div>
+
+        <!-- SLIDE 2: AZUL (Comida de verdade / avaliação) -->
+        <div class="slide-item slide-azul">
+          <div class="slide-conteudo">
+            <span class="slide-rotulo">Slide 02 • Culinária Baiana</span>
+            <h2>Comida boa é baiana bem temperada. Quem come só fala bem.</h2>
+          </div>
+        </div>
+
+        <!-- SLIDE 3: LILÁS CINTILANTE (Fechamento com a marca) -->
+        <div class="slide-item slide-lilas">
+          <div class="slide-conteudo">
+            <span class="slide-rotulo">Slide 03 • Salvador, BA</span>
+            <h2>Santa Feijuca: o que você come rezando.</h2>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Véu escuro leve para dar leitura no centro e nos cantos -->
+    <div class="veu-abertura"></div>
+
+    <!-- Setas Esquerda e Direita do Carrossel -->
+    <button class="seta-carrossel seta-esq" onclick="mudarSlide(-1)" aria-label="Slide anterior">‹</button>
+    <button class="seta-carrossel seta-dir" onclick="mudarSlide(1)" aria-label="Próximo slide">›</button>
+
+    <!-- Canto Superior Esquerdo -->
+    <div class="canto-sup-esq">
+      <span>Salvador • Bahia</span>
+    </div>
+
+    <!-- Centro: Logo -->
+    <div class="centro-logo">
+      <div class="moldura-logo-abertura">
+        <img
+          id="img-logo-abertura"
+          src="img/logo-nome.jfif"
+          alt="Logo Santa Feijuca Salvador"
+          onload="document.getElementById('emblema-provisorio').style.display='none';"
+          onerror="if(!this.dataset.tentouPng){this.dataset.tentouPng='1';this.src='img/logo-nome.png';}else if(!this.dataset.tentouJpg){this.dataset.tentouJpg='1';this.src='img/logo-nome.jpg';}else{this.style.display='none';}"
+        >
+        
+        <div class="emblema-provisorio" id="emblema-provisorio">
+          <strong>SANTA FEIJUCA</strong>
+          <em>Para comer rezando!</em>
+        </div>
+      </div>
+    </div>
+
+    <!-- Canto Inferior Esquerdo: Avaliação / Google -->
+    <div class="canto-inf-esq">
+      <div class="avaliacao-estrelas">★★★★★ <strong>{avaliacao google}</strong></div>
+      <p>"Quem come aqui em Salvador só fala bem."</p>
+      <span>Avaliações no Google • {qtd avaliacoes}</span>
+    </div>
+
+    <!-- Canto Inferior Centro: Seta para baixo -->
+    <a href="#entrada" class="indicador-scroll" aria-label="Rolar para baixo">
+      <div class="seta-scroll">↓</div>
+    </a>
+
+    <!-- Canto Inferior Direito: Delivery -->
+    <div class="canto-inf-dir">
+      <span class="tag-feijao">🛵 {entrega / dias}</span>
+    </div>
+  </section>
+  
+       <!-- SEÇÃO 3: ENTRADA DO SITE (HERO)
+       ========================================================= --> 
+  <main id="entrada">
+    <section class="hero">
+      <div class="container hero-grid">
+        
+        <div class="hero-texto">
+          <div class="tags-topo">
+            <span class="selo-vinho">Salvador • Bahia</span>
+            <span class="selo-feijao">Tempero Baiano de Verdade</span>
+          </div>
+          
+          <h1>Feijoada de respeito, feita na calma e <span>para comer rezando.</span></h1>
+          
+          <p class="hero-descricao">
+            Caldo encorpado no ponto certo, carnes selecionadas e aquele molho que só a Bahia tem. Qual sabor vai conquistar sua mesa hoje? Escolha sua benção e se permita viajar nesse tempero.
+          </p>
+
+          <div class="hero-acoes">
+            <a href="#cardapio" class="btn-gema">Ver Cardápio</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="moldura-foto-hero">
+            <img src="feijoada-hero.jpg" alt="Feijoada completa Santa Feijuca" onerror="this.style.display='none'">
+            <div class="foto-placeholder">
+              <span>🍲</span>
+              <strong>Foto da Feijuca Principal</strong>
+              <small>Salve na pasta como <b>feijoada-hero.jpg</b></small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEÇÃO 4: CARDÁPIO DA CASA (DIVISÃO POR CATEGORIAS)
+         ========================================================= -->
+    <section class="secao-cardapio" id="cardapio">
+      <div class="container">
+        
+        <div class="cabecalho-secao">
+          <span class="selo-feijao">Cardápio da Casa</span>
+          <h2>Escolha sua benção de hoje</h2>
+          <p>{informacoes gerais do cardapio e embalagens}</p>
+        </div>
+
+        <!-- Abas simples para filtrar ou ver tudo -->
+        <div class="filtros-cardapio">
+          <button class="btn-filtro ativo" onclick="filtrarCategoria('todos', this)">Tudo</button>
+          <button class="btn-filtro" onclick="filtrarCategoria('refeicoes', this)">🥘 Refeições</button>
+          <button class="btn-filtro" onclick="filtrarCategoria('bebidas', this)">🥤 Bebidas</button>
+          <button class="btn-filtro" onclick="filtrarCategoria('sobremesas', this)">🍮 Sobremesas</button>
+        </div>
+
+        <!-- DIVISÃO 1: REFEIÇÕES / PRATOS PRINCIPAIS -->
+        <div class="grupo-categoria" data-grupo="refeicoes">
+          <div class="divisor-categoria">
+            <span>🥘</span>
+            <h3>Refeições &amp; Pratos Principais</h3>
+            <small>{observacao das refeicoes}</small>
+          </div>
+
+          <div class="grid-cardapio">
+            <article class="card-prato">
+              <div class="prato-foto">
+                <img src="prato-1.jpg" alt="{nome do prato}" onerror="this.style.display='none'">
+                <span class="prato-tag">Refeição 01</span>
+                <div class="prato-placeholder-icone">🍲</div>
+              </div>
+              <div class="prato-corpo">
+                <h3>{nome do prato}</h3>
+                <p>{descricao e acompanhamentos do prato}</p>
+                <div class="prato-rodape">
+                  <strong class="preco">{preco}</strong>
+                  <button class="btn-adicionar" onclick="adicionarItem('{nome do prato}', '{preco}')">
+                    + Adicionar
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card-prato destaque-borda">
+              <div class="prato-foto">
+                <img src="prato-2.jpg" alt="{nome do prato}" onerror="this.style.display='none'">
+                <span class="prato-tag tag-gema">Refeição 02</span>
+                <div class="prato-placeholder-icone">🥘</div>
+              </div>
+              <div class="prato-corpo">
+                <h3>{nome do prato}</h3>
+                <p>{descricao e acompanhamentos do prato}</p>
+                <div class="prato-rodape">
+                  <strong class="preco">{preco}</strong>
+                  <button class="btn-adicionar" onclick="adicionarItem('{nome do prato}', '{preco}')">
+                    + Adicionar
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card-prato">
+              <div class="prato-foto">
+                <img src="prato-3.jpg" alt="{nome do prato}" onerror="this.style.display='none'">
+                <span class="prato-tag">Refeição 03</span>
+                <div class="prato-placeholder-icone">🍖</div>
+              </div>
+              <div class="prato-corpo">
+                <h3>{nome do prato}</h3>
+                <p>{descricao e acompanhamentos do prato}</p>
+                <div class="prato-rodape">
+                  <strong class="preco">{preco}</strong>
+                  <button class="btn-adicionar" onclick="adicionarItem('{nome do prato}', '{preco}')">
+                    + Adicionar
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- DIVISÃO 2: BEBIDAS -->
+        <div class="grupo-categoria" data-grupo="bebidas">
+          <div class="divisor-categoria">
+            <span>🥤</span>
+            <h3>Bebidas</h3>
+            <small>{observacao das bebidas}</small>
+          </div>
+
+          <div class="grid-cardapio">
+            <article class="card-prato">
+              <div class="prato-foto">
+                <img src="bebida-1.jpg" alt="{nome do prato}" onerror="this.style.display='none'">
+                <span class="prato-tag">Bebida 01</span>
+                <div class="prato-placeholder-icone">🧃</div>
+              </div>
+              <div class="prato-corpo">
+                <h3>{nome do prato}</h3>
+                <p>{descricao / tamanho / sabor}</p>
+                <div class="prato-rodape">
+                  <strong class="preco">{preco}</strong>
+                  <button class="btn-adicionar" onclick="adicionarItem('{nome do prato}', '{preco}')">
+                    + Adicionar
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card-prato">
+              <div class="prato-foto">
+                <img src="bebida-2.jpg" alt="{nome do prato}" onerror="this.style.display='none'">
+                <span class="prato-tag">Bebida 02</span>
+                <div class="prato-placeholder-icone">🥤</div>
+              </div>
+              <div class="prato-corpo">
+                <h3>{nome do prato}</h3>
+                <p>{descricao / tamanho / sabor}</p>
+                <div class="prato-rodape">
+                  <strong class="preco">{preco}</strong>
+                  <button class="btn-adicionar" onclick="adicionarItem('{nome do prato}', '{preco}')">
+                    + Adicionar
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- DIVISÃO 3: SOBREMESAS -->
+        <div class="grupo-categoria" data-grupo="sobremesas">
+          <div class="divisor-categoria">
+            <span>🍮</span>
+            <h3>Sobremesas</h3>
+            <small>{observacao das sobremesas}</small>
+          </div>
+
+          <div class="grid-cardapio">
+            <article class="card-prato">
+              <div class="prato-foto">
+                <img src="sobremesa-1.jpg" alt="{nome do prato}" onerror="this.style.display='none'">
+                <span class="prato-tag tag-gema">Sobremesa 01</span>
+                <div class="prato-placeholder-icone">🍮</div>
+              </div>
+              <div class="prato-corpo">
+                <h3>{nome do prato}</h3>
+                <p>{descricao da sobremesa}</p>
+                <div class="prato-rodape">
+                  <strong class="preco">{preco}</strong>
+                  <button class="btn-adicionar" onclick="adicionarItem('{nome do prato}', '{preco}')">
+                    + Adicionar
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEÇÃO 5: FUNCIONAMENTO, HORÁRIOS E ENTREGAS
+         ========================================================= -->
+    <section class="secao-funcionamento" id="funcionamento">
+      <div class="container funcionamento-grid">
+        
+        <div class="func-texto">
+          <span class="selo-gema">Salvador • Bahia</span>
+          <h2>Feijuca boa não tem pressa.</h2>
+          <p>
+            No <strong>Santa Feijuca Salvador</strong>, cada panela é preparada com calma para o feijão carioca apurar no tempero baiano antes de sair para entrega.
+          </p>
+        </div>
+
+        <div class="func-cards">
+          <div class="box-dia">
+            <span class="dia-icone">🕒</span>
+            <div>
+              <strong>{dias e horarios}</strong>
+              <p>{detalhes de funcionamento da casa}</p>
+            </div>
+          </div>
+
+          <div class="box-dia">
+            <span class="dia-icone">🛵</span>
+            <div>
+              <strong>{entregas}</strong>
+              <p>{bairros, taxas ou retirada}</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SEÇÃO 6: RODAPÉ
+       ========================================================= -->
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <div>
+        <strong class="rodape-marca">Santa Feijuca Salvador</strong>
+        <p>Para comer rezando! • {informacoes adicionais}</p>
+      </div>
+      <div class="rodape-links">
+        <a href="https://instagram.com/santafeijucasalvador" target="_blank">@santafeijucasalvador</a>
+        <span>{contato / whatsapp}</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       SEÇÃO 7: BOTÃO FLUTUANTE DO CARRINHO
+       ========================================================= -->
+  <button class="btn-carrinho-flutuante" id="btn-carrinho-flutuante" onclick="alternarCarrinho()">
+    <span>🛒</span>
+    <span id="texto-flutuante">1 item</span>
+    <span class="seta-mini">▲</span>
+  </button>
+
+  <!-- =========================================================
+       SEÇÃO 8: GAVETA DO CARRINHO LATERAL
+       ========================================================= -->
+  <div class="carrinho-fundo" id="carrinho-fundo" onclick="alternarCarrinho()"></div>
+  
+  <aside class="carrinho-gaveta" id="carrinho-gaveta">
+    <div class="carrinho-topo">
+      <h3>🛒 Seu Pedido</h3>
+      <button class="btn-fechar" onclick="alternarCarrinho()">✕</button>
+    </div>
+
+    <div class="carrinho-lista" id="carrinho-lista">
+      <p class="carrinho-vazio">Seu carrinho está vazio.</p>
+    </div>
+
+    <div class="carrinho-rodape">
+      <div class="carrinho-total">
+        <span>Total:</span>
+        <strong id="carrinho-valor-total">{preco}</strong>
+      </div>
+      <button class="btn-finalizar-whats" onclick="finalizarWhatsApp()">
+        Enviar Pedido no WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       SEÇÃO 9: JAVASCRIPT LINEAR
+       ========================================================= -->
+  <script>
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 120) {
+        document.body.classList.add('rolou');
+      } else {
+        document.body.classList.remove('rolou');
+      }
+    });
+
+    // Carrossel simples com setas esquerda / direita
+    let slideAtual = 0;
+    const totalSlides = 3;
+
+    function mudarSlide(direcao) {
+      slideAtual = (slideAtual + direcao + totalSlides) % totalSlides;
+      const trilho = document.getElementById('carrossel-trilho');
+      trilho.style.transform = `translateX(-${slideAtual * 100}%)`;
+    }
+
+    // Parallax leve no fundo conforme rola a página
+    window.addEventListener('scroll', function () {
+      const parallax = document.getElementById('carrossel-parallax');
+      if (parallax && window.scrollY < window.innerHeight) {
+        parallax.style.transform = `translateY(${window.scrollY * 0.35}px)`;
+      }
+    });
+
+
+    function alternarMenu() {
+      document.getElementById('menu-dropdown').classList.toggle('aberto');
+      document.getElementById('btn-burger').classList.toggle('ativo');
+    }
+
+    function filtrarCategoria(categoria, botaoClicado) {
+      const botoes = document.querySelectorAll('.btn-filtro');
+      botoes.forEach(btn => btn.classList.remove('ativo'));
+      botaoClicado.classList.add('ativo');
+
+      const grupos = document.querySelectorAll('.grupo-categoria');
+      grupos.forEach(grupo => {
+        if (categoria === 'todos' || grupo.dataset.grupo === categoria) {
+          grupo.style.display = 'block';
+        } else {
+          grupo.style.display = 'none';
+        }
+      });
+    }
+
+    let carrinho = [];
+
+    function alternarCarrinho() {
+      document.getElementById('carrinho-gaveta').classList.toggle('aberto');
+      document.getElementById('carrinho-fundo').classList.toggle('aberto');
+    }
+
+    function adicionarItem(nome, precoTexto) {
+      const numeroLimpo = parseFloat(String(precoTexto).replace(/[^\d,.-]/g, '').replace(',', '.'));
+      const valorNumerico = isNaN(numeroLimpo) ? 0 : numeroLimpo;
+
+      carrinho.push({
+        nome: nome,
+        precoLabel: precoTexto,
+        valor: valorNumerico
+      });
+      atualizarCarrinho();
+    }
+
+    function removerItem(index) {
+      carrinho.splice(index, 1);
+      atualizarCarrinho();
+      if (carrinho.length === 0) {
+        document.getElementById('carrinho-gaveta').classList.remove('aberto');
+        document.getElementById('carrinho-fundo').classList.remove('aberto');
+      }
+    }
+
+    function atualizarCarrinho() {
+      const lista = document.getElementById('carrinho-lista');
+      const totalEl = document.getElementById('carrinho-valor-total');
+      const btnFlutuante = document.getElementById('btn-carrinho-flutuante');
+      const textoFlutuante = document.getElementById('texto-flutuante');
+
+      if (carrinho.length > 0) {
+        btnFlutuante.classList.add('visivel');
+        textoFlutuante.textContent = carrinho.length === 1
+          ? '1 item • Ver Pedido'
+          : `${carrinho.length} itens • Ver Pedido`;
+      } else {
+        btnFlutuante.classList.remove('visivel');
+        lista.innerHTML = '<p class="carrinho-vazio">Seu carrinho está vazio.</p>';
+        totalEl.textContent = '{preco}';
+        return;
+      }
+
+      let html = '';
+      let soma = 0;
+      let temNumero = false;
+
+      carrinho.forEach((item, index) => {
+        if (item.valor > 0) {
+          soma += item.valor;
+          temNumero = true;
+        }
+        html += `
+          <div class="item-carrinho">
+            <div>
+              <strong>${item.nome}</strong>
+              <span>${item.precoLabel}</span>
+            </div>
+            <button onclick="removerItem(${index})">Remover</button>
+          </div>
+        `;
+      });
+
+      lista.innerHTML = html;
+      totalEl.textContent = temNumero
+        ? 'R$ ' + soma.toFixed(2).replace('.', ',')
+        : '{preco}';
+    }
+
+    function finalizarWhatsApp() {
+      if (carrinho.length === 0) return;
+
+      const telefone = '{whatsapp}';
+      let texto = 'Olá, Santa Feijuca! Gostaria de fazer o pedido:\n\n';
+      let soma = 0;
+      let temNumero = false;
+
+      carrinho.forEach(item => {
+        texto += `• ${item.nome} (${item.precoLabel})\n`;
+        if (item.valor > 0) {
+          soma += item.valor;
+          temNumero = true;
+        }
+      });
+
+      if (temNumero) {
+        texto += `\n*Total: R$ ${soma.toFixed(2).replace('.', ',')}*`;
+      }
+
+      window.open(`https://api.whatsapp.com/send?phone=${telefone}&text=${encodeURIComponent(texto)}`, '_blank');
+    }
+  </script>
+
+</body>
+</html>

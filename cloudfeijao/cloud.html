@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santa Feijuca Salvador — Para comer rezando!</title>
+<meta name="description" content="Culinária baiana com delivery em Salvador. Feijoada, moqueca e muito dendê. Peça pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cloud.css">
+<script>
+/* Se a logo não carregar em .png, tenta .jfif e .jpg; se nenhuma existir, mostra o nome em texto */
+function logoErro(img) {
+  const tipos = ['png', 'jfif', 'jpg'], k = (+img.dataset.k || 0) + 1;
+  if (k < tipos.length) { img.dataset.k = k; img.src = 'img/logo-nome.' + tipos[k]; }
+  else img.parentElement.classList.add('sem-logo');
+}
+</script>
+</head>
+<body>
+
+<!-- TOPO + MENU -->
+<header class="topo">
+  <a href="#inicio" class="marca"><img src="imagens-gulosas/logo-nome-png bolado.png" alt="Santa Feijuca" onerror="logoErro(this)"><span>Santa Feijuca</span></a>
+  <button class="burger" id="burger" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  <nav class="menu" id="menu">
+    <a href="#casa">A Casa</a>
+    <a href="#cardapio">Cardápio</a>
+    <a href="#funcionamento">Funcionamento</a>
+  </nav>
+</header>
+
+<!-- ABERTURA -->
+<section class="hero" id="inicio">
+  <div class="carrossel" id="carrossel"></div>
+  <p class="local">Salvador, Bahia</p>
+  <div class="logo-bloco">
+    <img class="logo" src="imagens-gulosas/logo-nome-png bolado.png" alt="Santa Feijuca Salvador, para comer rezando!" onerror="logoErro(this)">
+    <h1 class="logo-texto">Santa Feijuca <small>Para comer rezando!</small></h1>
+  </div>
+  <div class="acoes">
+    <a href="#cardapio" class="btn btn-gema">Ver cardápio</a>
+  </div>
+  <div class="selos"><span id="selo-nota"></span><span id="selo-entrega"></span></div>
+</section>
+
+<!-- A CASA -->
+<section class="sec" id="casa">
+  <div class="wrap casa">
+    <h2 class="titulo">Comida boa não tem pressa.</h2>
+    <div>
+      <p class="casa-texto">Cada panela do Santa Feijuca é feita com calma, para o feijão apurar no tempero baiano antes de sair da cozinha e chegar até você.</p>
+      <ul class="casa-lista">
+        <li><strong>Dendê com respeito</strong>Ele é a base da nossa cozinha, não um detalhe.</li>
+        <li><strong>Feito na hora</strong>Toda comida da Santa Feijuca é feita na hora pra chegar quentinho na sua casa</li>
+        <li><strong>Embalado para viajar</strong>Seu pedido sai quentinho e chega inteiro.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CARDÁPIO -->
+<section class="sec sec-escura-clara" id="cardapio">
+  <div class="wrap">
+    <div class="centro">
+      <h2 class="titulo">Escolha sua benção de hoje</h2>
+      <p id="info-cardapio"></p>
+    </div>
+    <div class="filtros" id="filtros">
+      <button class="ativo" data-cat="todos">Tudo</button>
+      <button data-cat="refeicoes">Refeições</button>
+      <button data-cat="bebidas">Bebidas</button>
+      <button data-cat="sobremesas">Sobremesas</button>
+    </div>
+    <div class="grade" id="grade"></div>
+  </div>
+</section>
+
+<!-- FUNCIONAMENTO -->
+<section class="sec func" id="funcionamento">
+  <div class="wrap">
+    <h2 class="titulo">Quando e onde a gente chega</h2>
+    <div class="func-grid">
+      <div><h3>Horários</h3><p id="horario"></p></div>
+      <div><h3>Entrega</h3><p id="entrega"></p></div>
+    </div>
+    <a href="#" class="btn btn-gema" id="zap-func" target="_blank" rel="noopener">Fazer pedido no WhatsApp</a>
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer class="rodape">
+  <div class="wrap rodape-in">
+    <div><strong>Santa Feijuca Salvador</strong><p>Para comer rezando!</p></div>
+    <a href="https://instagram.com/santafeijucasalvador" target="_blank" rel="noopener">@santafeijucasalvador</a>
+  </div>
+</footer>
+
+<!-- CARRINHO -->
+<button class="fab" id="fab" onclick="gaveta(true)"><span>🛒</span><span id="fab-txt"></span></button>
+<div class="fundo" id="fundo" onclick="gaveta(false)"></div>
+<aside class="gaveta" id="gaveta">
+  <div class="gaveta-topo"><h3>Seu pedido</h3><button onclick="gaveta(false)" aria-label="Fechar">✕</button></div>
+  <div class="lista" id="lista"></div>
+  <div class="gaveta-rodape">
+    <p class="total"><span>Total</span><strong id="total"></strong></p>
+    <button class="btn btn-zap" onclick="enviar()">Enviar pedido no WhatsApp</button>
+  </div>
+</aside>
+
+<script>
+/* =========================================================
+   EDITE AQUI: dados do restaurante
+   ========================================================= */
+const CONFIG = {
+  whatsapp: "5571992856691",              // só números: 55 + DDD + número
+  nota: "",                               // ex: "4,9" (deixe vazio para esconder)
+  avaliacoes: "",                         // ex: "120" (deixe vazio para esconder)
+  entregaSelo: "",                        // ex: "Entregamos de quarta a domingo" (vazio esconde)
+  infoCardapio: "Todos os pratos saem em embalagem térmica.",
+  horario: "Quarta a domingo, das 11h às 15h.",      // EXEMPLO: troque pelo real
+  entrega: "Entregamos em Salvador. A taxa varia por bairro, e você também pode retirar na casa." // EXEMPLO
+};
+
+// Carrossel da abertura: img = foto de fundo, lado = canto da legenda (esq ou dir)
+// Sem foto na pasta img/? Aparece um fundo nas cores da marca.
+const SLIDES = [
+  { img: "imagens-gulosas/baiana.jpg", lado: "esq", legenda: "Dendê não é só tempero, dendê é a essência da cozinha." },
+  { img: "imagens-gulosas/torresmo.jpg", lado: "dir", legenda: "Comida boa é baiana bem temperada." },
+  { img: "imagens-gulosas/feijoada.jpg", lado: "esq", legenda: "Feijoada de respeito, feita na calma." },
+  { img: "imagens-gulosas/cuzudao.jpg", lado: "dir", legenda: "Quem come aqui só fala bem." }
+];
+
+/* =========================================================
+   EDITE AQUI: cardápio (cat: refeicoes | bebidas | sobremesas)
+   foto é opcional: img/nome.jpg. Os itens abaixo são EXEMPLOS.
+   ========================================================= */
+const CARDAPIO = [
+  { cat: "refeicoes",  nome: "Feijoada Baiana",       desc: "Feijão carioca apurado, carnes selecionadas, arroz, farofa, couve laranja e vinagrete.", preco: 11.00, foto: "imagens-gulosas/feijoada2.jpg", destaque: true },
+
+  { cat: "refeicoes",  nome: "Strogonoff de Frango",    desc: "Arroz batata palha um strogonof que so a santa feijuca tem.",                 preco: 11.00, foto: "imagens-gulosas/strogonof-cinema.jpg" },
+
+  { cat: "refeicoes",  nome: "Santa Quiabada",          desc: "Quiabada baina com tudo que o baiano gosta.",                                 preco: 11.00, foto: "imagens-gulosas/quiabada.jpg" },
+
+
+  { cat: "bebidas",    nome: "Refrigerante Lata",     desc: "350 ml.",                                                             preco: 6.00,  foto: "img/refrigerante.jpg" },
+  { cat: "sobremesas", nome: "Delicia de bolo ",               desc: "Bolo de coco com cobertura bem cremosa.",                                           preco: 12.00, foto: "imagens-gulosas/doces.jpg" }
+];
+
+/* =========================================================
+   DAQUI PARA BAIXO NÃO PRECISA MEXER
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const R = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+const ICONES = { refeicoes: '🍲', bebidas: '🥤', sobremesas: '🍮' };
+let categoria = 'todos', carrinho = {};
+
+// Preenche textos e links
+const zap = `https://wa.me/${CONFIG.whatsapp}`;
+$('#zap-func').href = zap;
+$('#info-cardapio').textContent = CONFIG.infoCardapio;
+$('#horario').textContent = CONFIG.horario;
+$('#entrega').textContent = CONFIG.entrega;
+if (CONFIG.nota) $('#selo-nota').textContent = `★ ${CONFIG.nota} no Google` + (CONFIG.avaliacoes ? ` (${CONFIG.avaliacoes} avaliações)` : '');
+$('#selo-entrega').textContent = CONFIG.entregaSelo;
+
+// Menu
+$('#burger').onclick = () => { $('#burger').classList.toggle('on'); $('#menu').classList.toggle('on'); };
+document.querySelectorAll('#menu a').forEach(a => a.onclick = () => $('#burger').click());
+
+// Topo muda ao rolar + leve parallax nos raios
+addEventListener('scroll', () => {
+  document.body.classList.toggle('rolou', scrollY > 120);
+  if (scrollY < innerHeight) $('#carrossel').style.transform = `translateY(${scrollY * 0.3}px)`;
+}, { passive: true });
+
+// Carrossel: troca a cada 5s e a legenda entra palavra por palavra
+$('#carrossel').innerHTML = SLIDES.map((s, i) => `
+  <div class="slide s${i % 4 + 1}" style="--img:url('${s.img}')">
+    <p class="legenda ${s.lado}">${s.legenda.split(' ').map((w, j) => `<span style="transition-delay:${.7 + j * .09}s">${w}</span>`).join(' ')}</p>
+  </div>`).join('');
+const slides = $('#carrossel').children; let n = 0;
+slides[0].classList.add('on');
+setInterval(() => { slides[n].classList.remove('on'); n = (n + 1) % slides.length; slides[n].classList.add('on'); }, 5000);
+
+// Cardápio
+function desenhar() {
+  $('#grade').innerHTML = CARDAPIO.map((p, i) => ({ p, i }))
+    .filter(({ p }) => categoria === 'todos' || p.cat === categoria)
+    .map(({ p, i }) => `
+    <article class="prato revelar ${p.destaque ? 'destaque' : ''}" style="animation-delay:${(i % 3) * .1}s">
+      <div class="foto ${p.cat}"><span>${ICONES[p.cat]}</span>${p.foto ? `<img src="${p.foto}" alt="${p.nome}" onerror="this.remove()">` : ''}${p.destaque ? '<b>Queridinho da casa</b>' : ''}</div>
+      <div class="corpo">
+        <h3>${p.nome}</h3><p>${p.desc}</p>
+        <div class="rodape-prato"><strong>${R(p.preco)}</strong><button onclick="add(${i})">Adicionar</button></div>
+      </div>
+    </article>`).join('');
+  observar();
+}
+$('#filtros').onclick = e => {
+  if (!e.target.dataset.cat) return;
+  document.querySelectorAll('#filtros button').forEach(b => b.classList.remove('ativo'));
+  e.target.classList.add('ativo'); categoria = e.target.dataset.cat; desenhar();
+};
+
+// Carrinho
+function add(i, d = 1) {
+  carrinho[i] = (carrinho[i] || 0) + d;
+  if (carrinho[i] <= 0) delete carrinho[i];
+  atualizar();
+  const b = $('#fab'); b.classList.remove('pulo'); void b.offsetWidth; b.classList.add('pulo');
+}
+function atualizar() {
+  const ids = Object.keys(carrinho);
+  const qtd = ids.reduce((s, i) => s + carrinho[i], 0);
+  const total = ids.reduce((s, i) => s + carrinho[i] * CARDAPIO[i].preco, 0);
+  $('#fab').classList.toggle('visivel', qtd > 0);
+  $('#fab-txt').textContent = `${qtd} ${qtd === 1 ? 'item' : 'itens'} • ${R(total)}`;
+  $('#total').textContent = R(total);
+  $('#lista').innerHTML = ids.length ? ids.map(i => `
+    <div class="linha">
+      <div><strong>${CARDAPIO[i].nome}</strong><span>${R(CARDAPIO[i].preco * carrinho[i])}</span></div>
+      <div class="qtd"><button onclick="add(${i},-1)" aria-label="Menos">−</button><b>${carrinho[i]}</b><button onclick="add(${i},1)" aria-label="Mais">+</button></div>
+    </div>`).join('') : '<p class="vazio">Seu carrinho está vazio. Escolha um prato no cardápio.</p>';
+  if (!qtd) gaveta(false);
+}
+function gaveta(abrir) {
+  $('#gaveta').classList.toggle('aberta', abrir);
+  $('#fundo').classList.toggle('aberta', abrir);
+}
+function enviar() {
+  const ids = Object.keys(carrinho);
+  if (!ids.length) return;
+  let t = 'Olá, Santa Feijuca! Quero fazer um pedido:\n\n', total = 0;
+  ids.forEach(i => {
+    const p = CARDAPIO[i], sub = p.preco * carrinho[i];
+    t += `• ${carrinho[i]}x ${p.nome} (${R(sub)})\n`; total += sub;
+  });
+  t += `\n*Total: ${R(total)}*`;
+  window.open(`${zap}?text=${encodeURIComponent(t)}`, '_blank');
+}
+
+// Animação ao rolar a página
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ver'); io.unobserve(e.target); } }), { threshold: .15 });
+function observar() { document.querySelectorAll('.revelar:not(.ver)').forEach(e => io.observe(e)); }
+document.querySelectorAll('.titulo,.casa-texto,.casa-lista li,.centro p,.filtros,.func-grid>div').forEach((e, i) => { e.classList.add('revelar'); if (e.matches('li,.func-grid>div')) e.style.animationDelay = (i % 3) * .12 + 's'; });
+
+desenhar(); atualizar(); observar();
+</script>
+</body>
+</html>
