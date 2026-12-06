@@ -48,7 +48,10 @@ function logoErro(img) {
 <!-- A CASA -->
 <section class="sec" id="casa">
   <div class="wrap casa">
-    <h2 class="titulo">Comida boa não tem pressa.</h2>
+    <div>
+      <h2 class="titulo">Comida boa não tem pressa.</h2>
+      <figure class="casa-foto"><span>🍲</span><img src="imagens-gulosas/cuzudao.jpg" alt="Cozinha da Santa Feijuca" onerror="this.remove()"></figure>
+    </div>
     <div>
       <p class="casa-texto">Cada panela do Santa Feijuca é feita com calma, para o feijão apurar no tempero baiano antes de sair da cozinha e chegar até você.</p>
       <ul class="casa-lista">
@@ -93,19 +96,88 @@ function logoErro(img) {
 <footer class="rodape">
   <div class="wrap rodape-in">
     <div><strong>Santa Feijuca Salvador</strong><p>Para comer rezando!</p></div>
-    <a href="https://instagram.com/santafeijucasalvador" target="_blank" rel="noopener">@santafeijucasalvador</a>
+    <a class="insta" href="https://instagram.com/santafeijucasalvador" target="_blank" rel="noopener" aria-label="Instagram da Santa Feijuca">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
+      @santafeijucasalvador
+    </a>
   </div>
 </footer>
 
-<!-- CARRINHO -->
+<!-- ===================== SACOLA / CHECKOUT ===================== -->
 <button class="fab" id="fab" onclick="gaveta(true)"><span>🛒</span><span id="fab-txt"></span></button>
 <div class="fundo" id="fundo" onclick="gaveta(false)"></div>
-<aside class="gaveta" id="gaveta">
+<aside class="gaveta" id="gaveta" aria-label="Sua sacola">
   <div class="gaveta-topo"><h3>Seu pedido</h3><button onclick="gaveta(false)" aria-label="Fechar">✕</button></div>
-  <div class="lista" id="lista"></div>
+
+  <div class="gaveta-corpo">
+    <!-- 1. Itens -->
+    <div class="lista" id="lista"></div>
+    <button type="button" class="link-limpar" id="limpar" hidden>Limpar sacola</button>
+
+    <!-- 2. Cupom -->
+    <section class="bloco">
+      <h4>Cupom de desconto</h4>
+      <div class="campo-linha" id="cupom-form">
+        <input type="text" id="cupom-input" placeholder="Digite o código" maxlength="30" autocomplete="off" autocapitalize="characters" aria-label="Código do cupom">
+        <button type="button" class="btn-mini" id="cupom-aplicar">Aplicar</button>
+      </div>
+      <div class="cupom-ativo" id="cupom-ativo" hidden>
+        <span>Cupom <strong id="cupom-nome"></strong> aplicado</span>
+        <button type="button" class="remover" id="cupom-remover">Remover</button>
+      </div>
+      <p class="msg-cupom" id="cupom-msg" role="status"></p>
+    </section>
+
+    <!-- 3. Dados e endereço -->
+    <section class="bloco">
+      <h4>Seus dados</h4>
+      <div class="campo"><label for="f-nome">Nome *</label><input id="f-nome" type="text" maxlength="60" autocomplete="name"><small class="erro"></small></div>
+      <div class="campo"><label for="f-tel">Telefone / WhatsApp *</label><input id="f-tel" type="tel" inputmode="numeric" placeholder="(71) 99999-9999" autocomplete="tel"><small class="erro"></small></div>
+    </section>
+
+    <section class="bloco">
+      <h4>Endereço de entrega</h4>
+      <div class="campo"><label for="f-rua">Rua / Avenida *</label><input id="f-rua" type="text" maxlength="80" autocomplete="street-address"><small class="erro"></small></div>
+      <div class="dupla">
+        <div class="campo"><label for="f-num">Número *</label><input id="f-num" type="text" maxlength="10"><small class="erro"></small></div>
+        <div class="campo"><label for="f-bairro">Bairro *</label><input id="f-bairro" type="text" maxlength="50"><small class="erro"></small></div>
+      </div>
+      <div class="campo"><label for="f-comp">Complemento</label><input id="f-comp" type="text" maxlength="60" placeholder="Apto, bloco, casa..."><small class="erro"></small></div>
+      <div class="campo"><label for="f-ref">Ponto de referência</label><input id="f-ref" type="text" maxlength="80"><small class="erro"></small></div>
+      <p class="aviso-frete"><strong>O valor do frete será calculado via WhatsApp</strong> com base no seu endereço, antes de confirmarmos o pedido.</p>
+    </section>
+
+    <!-- 4. Pagamento -->
+    <section class="bloco">
+      <fieldset class="campo" id="pg-campo">
+        <legend>Forma de pagamento *</legend>
+        <div class="opcoes" id="pg-opcoes"></div>
+        <small class="erro"></small>
+      </fieldset>
+      <div class="troco-box" id="troco-box" hidden>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="troco" value="nao" checked><span>Não preciso de troco</span></label>
+          <label class="opcao"><input type="radio" name="troco" value="sim"><span>Preciso de troco</span></label>
+        </div>
+        <div class="campo" id="troco-campo" hidden>
+          <label for="f-troco">Troco para quanto? (valor em dinheiro) *</label>
+          <input id="f-troco" type="text" inputmode="decimal" placeholder="Ex.: 50,00"><small class="erro"></small>
+        </div>
+        <p class="troco-info" id="troco-info" role="status"></p>
+      </div>
+    </section>
+  </div>
+
   <div class="gaveta-rodape">
-    <p class="total"><span>Total</span><strong id="total"></strong></p>
-    <button class="btn btn-zap" onclick="enviar()">Enviar pedido no WhatsApp</button>
+    <div class="resumo">
+      <p><span>Subtotal</span><span id="r-sub"></span></p>
+      <p class="desc" id="r-desc-linha" hidden><span id="r-desc-nome"></span><span id="r-desc"></span></p>
+      <p><span>Frete</span><span>via WhatsApp</span></p>
+    </div>
+    <p class="total"><span>Total parcial</span><strong id="total"></strong></p>
+    <p class="nota">Total dos itens, sem o frete. O frete será calculado via WhatsApp.</p>
+    <p class="erro-geral" id="erro-geral" role="alert"></p>
+    <button class="btn btn-zap" id="btn-enviar" type="button">Enviar pedido no WhatsApp</button>
   </div>
 </aside>
 
@@ -114,17 +186,25 @@ function logoErro(img) {
    EDITE AQUI: dados do restaurante
    ========================================================= */
 const CONFIG = {
-  whatsapp: "5571992856691",              // só números: 55 + DDD + número
-  nota: "",                               // ex: "4,9" (deixe vazio para esconder)
-  avaliacoes: "",                         // ex: "120" (deixe vazio para esconder)
-  entregaSelo: "",                        // ex: "Entregamos de quarta a domingo" (vazio esconde)
+  whatsapp: "5571992856691",              // ★ NÚMERO DE DESTINO DO PEDIDO: só números, 55 + DDD + número
+  nota: "",
+  avaliacoes: "",
+  entregaSelo: "",
   infoCardapio: "Todos os pratos saem em embalagem térmica.",
   horario: "Quarta a domingo, das 11h às 15h.",      // EXEMPLO: troque pelo real
-  entrega: "Entregamos em Salvador. A taxa varia por bairro, e você também pode retirar na casa." // EXEMPLO
+  entrega: "Entregamos em Salvador. A taxa varia por bairro, e você também pode retirar na casa.", // EXEMPLO
+  trocoMax: 500                           // maior nota/valor aceito no "troco para" (evita valores absurdos)
 };
 
-// Carrossel da abertura: img = foto de fundo, lado = canto da legenda (esq ou dir)
-// Sem foto na pasta img/? Aparece um fundo nas cores da marca.
+/* ★ CUPONS (exemplos: troque pelos seus). Códigos em MAIÚSCULAS e sem espaços.
+   tipo: "percent" (valor = %) ou "fixo" (valor = R$). min = subtotal mínimo (opcional). */
+const CUPONS = {
+  FEIJUCA10: { tipo: "percent", valor: 10 },
+  BEMVINDO5: { tipo: "fixo", valor: 5, min: 20 }
+};
+
+const PAGAMENTOS = ["Dinheiro", "Pix / transferência", "Débito", "Crédito"];
+
 const SLIDES = [
   { img: "imagens-gulosas/baiana.jpg", lado: "esq", legenda: "Dendê não é só tempero, dendê é a essência da cozinha." },
   { img: "imagens-gulosas/torresmo.jpg", lado: "dir", legenda: "Comida boa é baiana bem temperada." },
@@ -132,10 +212,7 @@ const SLIDES = [
   { img: "imagens-gulosas/cuzudao.jpg", lado: "dir", legenda: "Quem come aqui só fala bem." }
 ];
 
-/* =========================================================
-   EDITE AQUI: cardápio (cat: refeicoes | bebidas | sobremesas)
-   foto é opcional: img/nome.jpg. Os itens abaixo são EXEMPLOS.
-   ========================================================= */
+/* ★ CARDÁPIO: os itens da sacola vêm daqui (índice do array = id do item no carrinho) */
 const CARDAPIO = [
   { cat: "refeicoes",  nome: "Feijoada Baiana",       desc: "Feijão carioca apurado, carnes selecionadas, arroz, farofa, couve laranja e vinagrete.", preco: 11.00, foto: "imagens-gulosas/feijoada2.jpg", destaque: true },
 
@@ -152,7 +229,9 @@ const CARDAPIO = [
    DAQUI PARA BAIXO NÃO PRECISA MEXER
    ========================================================= */
 const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
 const R = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+const arred = v => Math.round(v * 100) / 100;
 const ICONES = { refeicoes: '🍲', bebidas: '🥤', sobremesas: '🍮' };
 let categoria = 'todos', carrinho = {};
 
@@ -167,15 +246,15 @@ $('#selo-entrega').textContent = CONFIG.entregaSelo;
 
 // Menu
 $('#burger').onclick = () => { $('#burger').classList.toggle('on'); $('#menu').classList.toggle('on'); };
-document.querySelectorAll('#menu a').forEach(a => a.onclick = () => $('#burger').click());
+$$('#menu a').forEach(a => a.onclick = () => $('#burger').click());
 
-// Topo muda ao rolar + leve parallax nos raios
+// Topo muda ao rolar + leve parallax
 addEventListener('scroll', () => {
   document.body.classList.toggle('rolou', scrollY > 120);
   if (scrollY < innerHeight) $('#carrossel').style.transform = `translateY(${scrollY * 0.3}px)`;
 }, { passive: true });
 
-// Carrossel: troca a cada 5s e a legenda entra palavra por palavra
+// Carrossel
 $('#carrossel').innerHTML = SLIDES.map((s, i) => `
   <div class="slide s${i % 4 + 1}" style="--img:url('${s.img}')">
     <p class="legenda ${s.lado}">${s.legenda.split(' ').map((w, j) => `<span style="transition-delay:${.7 + j * .09}s">${w}</span>`).join(' ')}</p>
@@ -200,51 +279,220 @@ function desenhar() {
 }
 $('#filtros').onclick = e => {
   if (!e.target.dataset.cat) return;
-  document.querySelectorAll('#filtros button').forEach(b => b.classList.remove('ativo'));
+  $$('#filtros button').forEach(b => b.classList.remove('ativo'));
   e.target.classList.add('ativo'); categoria = e.target.dataset.cat; desenhar();
 };
 
-// Carrinho
+/* =========================================================
+   MÓDULO 1 — SACOLA (itens, quantidades, subtotal)
+   ========================================================= */
+const ids = () => Object.keys(carrinho);
+const subtotal = () => arred(ids().reduce((s, i) => s + carrinho[i] * CARDAPIO[i].preco, 0));
+
 function add(i, d = 1) {
   carrinho[i] = (carrinho[i] || 0) + d;
   if (carrinho[i] <= 0) delete carrinho[i];
   atualizar();
   const b = $('#fab'); b.classList.remove('pulo'); void b.offsetWidth; b.classList.add('pulo');
 }
+function remover(i) { delete carrinho[i]; atualizar(); }
+
+let limparTimer;
+$('#limpar').onclick = e => {
+  const b = e.currentTarget;
+  if (!b.classList.contains('confirmar')) {           // 1º clique: pede confirmação
+    b.classList.add('confirmar'); b.textContent = 'Tem certeza? Toque de novo para limpar';
+    limparTimer = setTimeout(resetLimpar, 3500); return;
+  }
+  clearTimeout(limparTimer); resetLimpar();
+  carrinho = {}; atualizar();
+};
+function resetLimpar() { const b = $('#limpar'); b.classList.remove('confirmar'); b.textContent = 'Limpar sacola'; }
+
+/* =========================================================
+   MÓDULO 2 — CUPOM (um por pedido; desconto sobre o subtotal)
+   ========================================================= */
+let cupom = null; // { codigo, tipo, valor, min }
+
+function desconto() {
+  if (!cupom) return 0;
+  const s = subtotal();
+  const d = cupom.tipo === 'percent' ? s * cupom.valor / 100 : cupom.valor;
+  return Math.min(arred(d), s);                       // nunca passa do subtotal
+}
+const totalParcial = () => arred(subtotal() - desconto());
+
+function msgCupom(texto, ok) { const m = $('#cupom-msg'); m.textContent = texto; m.className = 'msg-cupom ' + (texto ? (ok ? 'ok' : 'ruim') : ''); }
+function aplicarCupom() {
+  const codigo = $('#cupom-input').value.replace(/\s+/g, '').toUpperCase();   // ignora espaços e caixa
+  if (!ids().length) return msgCupom('Adicione itens à sacola antes de usar um cupom.');
+  if (!codigo) return msgCupom('Digite o código do cupom.');
+  if (cupom && cupom.codigo === codigo) return msgCupom('Este cupom já está aplicado.');
+  const c = Object.hasOwn(CUPONS, codigo) ? CUPONS[codigo] : null;
+  if (!c) return msgCupom('Cupom inválido.');
+  if (c.min && subtotal() < c.min) return msgCupom(`Este cupom vale para pedidos a partir de ${R(c.min)}.`);
+  cupom = { codigo, ...c };                           // substitui o anterior (sem acumular)
+  $('#cupom-input').value = '';
+  msgCupom('Cupom aplicado!', true); atualizar();
+}
+function removerCupom(msg) { cupom = null; msgCupom(msg || ''); atualizar(); }
+$('#cupom-aplicar').onclick = aplicarCupom;
+$('#cupom-input').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); aplicarCupom(); } };
+$('#cupom-remover').onclick = () => removerCupom();
+
+/* =========================================================
+   MÓDULO 3 — PAGAMENTO E TROCO
+   ========================================================= */
+$('#pg-opcoes').innerHTML = PAGAMENTOS.map(p => `<label class="opcao"><input type="radio" name="pgto" value="${p}"><span>${p}</span></label>`).join('');
+const pgto = () => ($('input[name="pgto"]:checked') || {}).value || '';
+const precisaTroco = () => pgto() === 'Dinheiro' && ($('input[name="troco"]:checked') || {}).value === 'sim';
+
+function lerValor(txt) {                              // aceita "50", "50,5", "1.000,50", "R$ 50"
+  let t = String(txt).replace(/R\$|\s/g, '');
+  if (!t) return NaN;
+  t = t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : t;
+  return /^\d+(\.\d{1,2})?$/.test(t) ? Number(t) : NaN;
+}
+function validarTroco() {                             // retorna { ok, valor, troco, erro }
+  const v = lerValor($('#f-troco').value), t = totalParcial();
+  if (isNaN(v)) return { ok: false, erro: 'Informe um valor numérico válido (ex.: 50,00).' };
+  if (v <= 0) return { ok: false, erro: 'O valor precisa ser maior que zero.' };
+  if (v < t) return { ok: false, erro: `O valor precisa ser pelo menos ${R(t)} (total parcial do pedido).` };
+  if (v > CONFIG.trocoMax) return { ok: false, erro: `Valor muito alto. O máximo aceito é ${R(CONFIG.trocoMax)}.` };
+  return { ok: true, valor: v, troco: arred(v - t) };
+}
+function atualizarTroco() {
+  const dinheiro = pgto() === 'Dinheiro';
+  $('#troco-box').hidden = !dinheiro;
+  $('#troco-campo').hidden = !precisaTroco();
+  const info = $('#troco-info');
+  if (!precisaTroco() || !$('#f-troco').value.trim()) { info.innerHTML = ''; return; }
+  const r = validarTroco();
+  info.innerHTML = r.ok ? `Seu troco: <strong>${R(r.troco)}</strong><br>O troco final será ajustado com o frete combinado no WhatsApp.` : '';
+}
+$$('input[name="pgto"], input[name="troco"]').forEach(r => r.onchange = () => { limparErro($('#pg-campo')); atualizarTroco(); });
+$('#f-troco').oninput = () => { limparErro($('#troco-campo')); atualizarTroco(); };
+
+/* =========================================================
+   MÓDULO 4 — DADOS DO CLIENTE E VALIDAÇÕES
+   ========================================================= */
+function erroCampo(campo, msg) { campo.classList.add('invalido'); campo.querySelector('.erro').textContent = msg; }
+function limparErro(campo) { campo.classList.remove('invalido'); const e = campo.querySelector('.erro'); if (e) e.textContent = ''; }
+$$('.gaveta .campo input[type=text], .gaveta .campo input[type=tel]').forEach(i => i.addEventListener('input', () => limparErro(i.closest('.campo'))));
+
+$('#f-tel').addEventListener('input', e => {          // máscara (71) 99999-9999
+  let d = e.target.value.replace(/\D/g, '').slice(0, 11);
+  e.target.value = d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`
+    : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
+});
+
+const val = id => $(id).value.replace(/\s+/g, ' ').trim();
+
+function validar() {
+  const falhas = [];
+  const exige = (id, msg, teste) => { const v = val(id); if (teste ? !teste(v) : !v) { erroCampo($(id).closest('.campo'), msg); falhas.push($(id)); } };
+  $$('.gaveta .campo').forEach(limparErro);
+  $('#erro-geral').textContent = '';
+
+  if (!ids().length) { $('#erro-geral').textContent = 'Sua sacola está vazia. Adicione itens do cardápio.'; return false; }
+  exige('#f-nome', 'Informe seu nome.', v => v.length >= 2);
+  exige('#f-tel', 'Informe um telefone com DDD válido.', v => { const d = v.replace(/\D/g, ''); return (d.length === 10 || d.length === 11) && d[0] !== '0'; });
+  exige('#f-rua', 'Informe a rua ou avenida.');
+  exige('#f-num', 'Informe o número (ou "s/n").');
+  exige('#f-bairro', 'Informe o bairro.');
+
+  if (!pgto()) { erroCampo($('#pg-campo'), 'Escolha a forma de pagamento.'); falhas.push($('#pg-campo')); }
+  else if (precisaTroco()) {
+    const r = validarTroco();
+    if (!r.ok) { erroCampo($('#troco-campo'), r.erro); falhas.push($('#f-troco')); }
+  }
+  if (falhas.length) {
+    $('#erro-geral').textContent = 'Confira os campos destacados.';
+    falhas[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (falhas[0].focus) falhas[0].focus({ preventScroll: true });
+    return false;
+  }
+  return true;
+}
+
+/* =========================================================
+   MÓDULO 5 — ENVIO PARA O WHATSAPP
+   ========================================================= */
+let enviando = false;                                 // trava contra duplo clique
+
+function montarMensagem() {
+  const linhas = [];
+  linhas.push('*NOVO PEDIDO — Santa Feijuca*', '');
+  linhas.push(`*Cliente:* ${val('#f-nome')}`, `*Telefone:* ${val('#f-tel')}`, '');
+  const end = [`${val('#f-rua')}, nº ${val('#f-num')}`, val('#f-comp'), val('#f-bairro')].filter(Boolean).join(' - ');
+  linhas.push(`*Endereço:* ${end}`);
+  if (val('#f-ref')) linhas.push(`*Referência:* ${val('#f-ref')}`);
+  linhas.push('', '*Itens:*');
+  ids().forEach(i => { const p = CARDAPIO[i]; linhas.push(`• ${carrinho[i]}x ${p.nome.trim()} (${R(p.preco * carrinho[i])})`); });
+  linhas.push('', `*Subtotal:* ${R(subtotal())}`);
+  if (cupom) linhas.push(`*Cupom ${cupom.codigo}:* -${R(desconto())}`);
+  linhas.push(`*Total parcial dos itens:* ${R(totalParcial())}`);
+  linhas.push('', '⚠️ *Frete:* o valor do frete/entrega será calculado via WhatsApp e não está incluso neste total.');
+  linhas.push('', `*Pagamento:* ${pgto()}`);
+  if (pgto() === 'Dinheiro') {
+    if (precisaTroco()) { const r = validarTroco(); linhas.push(`*Troco para:* ${R(r.valor)}`, `*Troco (sem frete):* ${R(r.troco)}`); }
+    else linhas.push('*Troco:* Não precisa de troco');
+  }
+  return linhas.join('\n');
+}
+
+function enviar() {
+  if (enviando) return;
+  if (!validar()) return;
+  enviando = true;
+  const b = $('#btn-enviar'); b.disabled = true; b.textContent = 'Abrindo WhatsApp...';
+  window.open(`${zap}?text=${encodeURIComponent(montarMensagem())}`, '_blank');
+  setTimeout(() => { enviando = false; b.disabled = false; b.textContent = 'Enviar pedido no WhatsApp'; }, 4000);
+}
+$('#btn-enviar').onclick = enviar;
+
+/* =========================================================
+   RENDERIZAÇÃO DA SACOLA
+   ========================================================= */
 function atualizar() {
-  const ids = Object.keys(carrinho);
-  const qtd = ids.reduce((s, i) => s + carrinho[i], 0);
-  const total = ids.reduce((s, i) => s + carrinho[i] * CARDAPIO[i].preco, 0);
+  const lista = ids();
+  const qtd = lista.reduce((s, i) => s + carrinho[i], 0);
+
+  if (!qtd && cupom) cupom = null;                    // sacola vazia: sem cupom
+  if (cupom && cupom.min && subtotal() < cupom.min) { const c = cupom.codigo; cupom = null; msgCupom(`O cupom ${c} foi removido: exige pedido mínimo de ${R(CUPONS[c].min)}.`); }
+
   $('#fab').classList.toggle('visivel', qtd > 0);
-  $('#fab-txt').textContent = `${qtd} ${qtd === 1 ? 'item' : 'itens'} • ${R(total)}`;
-  $('#total').textContent = R(total);
-  $('#lista').innerHTML = ids.length ? ids.map(i => `
+  $('#fab-txt').textContent = `${qtd} ${qtd === 1 ? 'item' : 'itens'} • ${R(totalParcial())}`;
+
+  $('#lista').innerHTML = lista.length ? lista.map(i => `
     <div class="linha">
       <div><strong>${CARDAPIO[i].nome}</strong><span>${R(CARDAPIO[i].preco * carrinho[i])}</span></div>
-      <div class="qtd"><button onclick="add(${i},-1)" aria-label="Menos">−</button><b>${carrinho[i]}</b><button onclick="add(${i},1)" aria-label="Mais">+</button></div>
+      <div class="linha-ac">
+        <div class="qtd"><button onclick="add(${i},-1)" aria-label="Menos">−</button><b>${carrinho[i]}</b><button onclick="add(${i},1)" aria-label="Mais">+</button></div>
+        <button class="remover" onclick="remover(${i})">Remover</button>
+      </div>
     </div>`).join('') : '<p class="vazio">Seu carrinho está vazio. Escolha um prato no cardápio.</p>';
+  $('#limpar').hidden = !lista.length;
+
+  $('#cupom-form').hidden = !!cupom;
+  $('#cupom-ativo').hidden = !cupom;
+  if (cupom) $('#cupom-nome').textContent = cupom.codigo;
+  $('#r-sub').textContent = R(subtotal());
+  $('#r-desc-linha').hidden = !cupom;
+  if (cupom) { $('#r-desc-nome').textContent = `Cupom ${cupom.codigo}`; $('#r-desc').textContent = '−' + R(desconto()); }
+  $('#total').textContent = R(totalParcial());
+  atualizarTroco();
   if (!qtd) gaveta(false);
 }
 function gaveta(abrir) {
   $('#gaveta').classList.toggle('aberta', abrir);
   $('#fundo').classList.toggle('aberta', abrir);
 }
-function enviar() {
-  const ids = Object.keys(carrinho);
-  if (!ids.length) return;
-  let t = 'Olá, Santa Feijuca! Quero fazer um pedido:\n\n', total = 0;
-  ids.forEach(i => {
-    const p = CARDAPIO[i], sub = p.preco * carrinho[i];
-    t += `• ${carrinho[i]}x ${p.nome} (${R(sub)})\n`; total += sub;
-  });
-  t += `\n*Total: ${R(total)}*`;
-  window.open(`${zap}?text=${encodeURIComponent(t)}`, '_blank');
-}
 
 // Animação ao rolar a página
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ver'); io.unobserve(e.target); } }), { threshold: .15 });
-function observar() { document.querySelectorAll('.revelar:not(.ver)').forEach(e => io.observe(e)); }
-document.querySelectorAll('.titulo,.casa-texto,.casa-lista li,.centro p,.filtros,.func-grid>div').forEach((e, i) => { e.classList.add('revelar'); if (e.matches('li,.func-grid>div')) e.style.animationDelay = (i % 3) * .12 + 's'; });
+function observar() { $$('.revelar:not(.ver)').forEach(e => io.observe(e)); }
+$$('.titulo,.casa-foto,.casa-texto,.casa-lista li,.centro p,.filtros,.func-grid>div').forEach((e, i) => { e.classList.add('revelar'); if (e.matches('li,.func-grid>div')) e.style.animationDelay = (i % 3) * .12 + 's'; });
 
 desenhar(); atualizar(); observar();
 </script>
