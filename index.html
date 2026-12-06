@@ -104,12 +104,16 @@ function logoErro(img) {
 </footer>
 
 <!-- ===================== SACOLA / CHECKOUT ===================== -->
-<button class="fab" id="fab" onclick="gaveta(true)"><span>🛒</span><span id="fab-txt"></span></button>
+<button class="fab" id="fab" type="button" onclick="gaveta(true)" aria-label="Abrir sacola"><span class="fab-ico">🛒<b id="fab-qtd">0</b></span><span class="fab-meio"><strong>Ver sacola</strong><small id="fab-txt"></small></span><span class="fab-valor" id="fab-valor"></span></button>
 <div class="fundo" id="fundo" onclick="gaveta(false)"></div>
 <aside class="gaveta" id="gaveta" aria-label="Sua sacola">
   <div class="gaveta-topo"><h3>Seu pedido</h3><button onclick="gaveta(false)" aria-label="Fechar">✕</button></div>
 
   <div class="gaveta-corpo">
+    <!-- 0. Seu pedido tem... -->
+    <p class="pedido-tem" id="pedido-tem"></p>
+    <button type="button" class="btn-mini mais-itens" onclick="gaveta(false)">+ Continuar escolhendo</button>
+
     <!-- 1. Itens -->
     <div class="lista" id="lista"></div>
     <button type="button" class="link-limpar" id="limpar" hidden>Limpar sacola</button>
@@ -181,6 +185,33 @@ function logoErro(img) {
   </div>
 </aside>
 
+<!-- MODAL: DETALHES DO PRATO (abre ao clicar na foto) -->
+<div class="modal" id="modal-prato" hidden role="dialog" aria-modal="true" aria-labelledby="mp-nome">
+  <div class="modal-caixa">
+    <button type="button" class="modal-x" data-fechar aria-label="Fechar">✕</button>
+    <div class="foto" id="mp-foto"></div>
+    <div class="modal-corpo">
+      <h3 id="mp-nome"></h3>
+      <p class="mp-med" id="mp-med"></p>
+      <div id="mp-detalhes"></div>
+      <div class="rodape-prato"><strong id="mp-preco"></strong><button type="button" id="mp-add">Adicionar</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: AVISO FINAL (aparece só ao enviar o pedido sem nenhuma bebida) -->
+<div class="modal" id="modal-sem-bebida" hidden role="dialog" aria-modal="true" aria-labelledby="sb-titulo">
+  <div class="modal-caixa">
+    <button type="button" class="modal-x" data-fechar aria-label="Fechar">✕</button>
+    <div class="modal-corpo">
+      <h3 id="sb-titulo">Você não escolheu nenhuma bebida</h3>
+      <p>Deseja seguir com o pedido mesmo assim?</p>
+      <button type="button" class="btn btn-gema" id="sb-sim">Sim, seguir com o pedido</button>
+      <button type="button" class="remover" id="sb-bebida">Escolher uma bebida</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* =========================================================
    EDITE AQUI: dados do restaurante
@@ -212,17 +243,21 @@ const SLIDES = [
   { img: "imagens-gulosas/cuzudao.jpg", lado: "dir", legenda: "Quem come aqui só fala bem." }
 ];
 
-/* ★ CARDÁPIO: os itens da sacola vêm daqui (índice do array = id do item no carrinho) */
+/* ★ CARDÁPIO: os itens da sacola vêm daqui (índice do array = id do item no carrinho)
+   Campos novos (todos opcionais):
+   gramas: 450            → aparece como "450g" no card, no modal, na sacola e no WhatsApp (os valores abaixo são EXEMPLO: troque)
+   medida: "350 ml"       → use no lugar de gramas para bebidas/outras unidades
+   detalhe / ingredientes / acompanha → textos do modal ao clicar na foto (use \n para quebrar linha) */
 const CARDAPIO = [
-  { cat: "refeicoes",  nome: "Feijoada Baiana",       desc: "Feijão carioca apurado, carnes selecionadas, arroz, farofa, couve laranja e vinagrete.", preco: 11.00, foto: "imagens-gulosas/feijoada2.jpg", destaque: true },
+  { cat: "refeicoes",  nome: "Feijoada Baiana",       desc: "Feijão carioca apurado, carnes selecionadas, arroz, farofa, couve laranja e vinagrete.", preco: 11.00, gramas: 450, detalhe: "", ingredientes: "", acompanha: "", foto: "imagens-gulosas/feijoada2.jpg", destaque: true },
 
-  { cat: "refeicoes",  nome: "Strogonoff de Frango",    desc: "Arroz batata palha um strogonof que so a santa feijuca tem.",                 preco: 11.00, foto: "imagens-gulosas/strogonof-cinema.jpg" },
+  { cat: "refeicoes",  nome: "Strogonoff de Frango",    desc: "Arroz batata palha um strogonof que so a santa feijuca tem.",                 preco: 11.00, gramas: 450, detalhe: "", ingredientes: "", acompanha: "", foto: "imagens-gulosas/strogonof-cinema.jpg" },
 
-  { cat: "refeicoes",  nome: "Santa Quiabada",          desc: "Quiabada baina com tudo que o baiano gosta.",                                 preco: 11.00, foto: "imagens-gulosas/quiabada.jpg" },
+  { cat: "refeicoes",  nome: "Santa Quiabada",          desc: "Quiabada baina com tudo que o baiano gosta.",                                 preco: 11.00, gramas: 450, detalhe: "", ingredientes: "", acompanha: "", foto: "imagens-gulosas/quiabada.jpg" },
 
 
-  { cat: "bebidas",    nome: "Refrigerante Lata",     desc: "350 ml.",                                                             preco: 6.00,  foto: "img/refrigerante.jpg" },
-  { cat: "sobremesas", nome: "Delicia de bolo ",               desc: "Bolo de coco com cobertura bem cremosa.",                                           preco: 12.00, foto: "imagens-gulosas/doces.jpg" }
+  { cat: "bebidas",    nome: "Refrigerante Lata",     desc: "350 ml.",                                                             preco: 6.00,  medida: "350 ml", foto: "img/refrigerante.jpg" },
+  { cat: "sobremesas", nome: "Delicia de bolo ",               desc: "Bolo de coco com cobertura bem cremosa.",                                           preco: 12.00, detalhe: "", ingredientes: "", acompanha: "", foto: "imagens-gulosas/doces.jpg" }
 ];
 
 /* =========================================================
@@ -269,10 +304,10 @@ function desenhar() {
     .filter(({ p }) => categoria === 'todos' || p.cat === categoria)
     .map(({ p, i }) => `
     <article class="prato revelar ${p.destaque ? 'destaque' : ''}" style="animation-delay:${(i % 3) * .1}s">
-      <div class="foto ${p.cat}"><span>${ICONES[p.cat]}</span>${p.foto ? `<img src="${p.foto}" alt="${p.nome}" onerror="this.remove()">` : ''}${p.destaque ? '<b>Queridinho da casa</b>' : ''}</div>
+      <div class="foto ${p.cat}" role="button" tabindex="0" aria-label="Ver detalhes de ${p.nome.trim()}" onclick="detalhe(${i})" onkeydown="if(event.key==='Enter')detalhe(${i})"><span>${ICONES[p.cat]}</span>${p.foto ? `<img src="${p.foto}" alt="${p.nome}" onerror="this.remove()">` : ''}${p.destaque ? '<b>Queridinho da casa</b>' : ''}</div>
       <div class="corpo">
-        <h3>${p.nome}</h3><p>${p.desc}</p>
-        <div class="rodape-prato"><strong>${R(p.preco)}</strong><button onclick="add(${i})">Adicionar</button></div>
+        <h3>${p.nome}</h3>${medida(p) ? `<span class="med-tag">${medida(p)}</span>` : ''}<p>${p.desc}</p>
+        <div class="rodape-prato"><strong>${R(p.preco)}</strong><button onclick="adicionar(${i})">Adicionar</button></div>
       </div>
     </article>`).join('');
   observar();
@@ -296,6 +331,49 @@ function add(i, d = 1) {
   const b = $('#fab'); b.classList.remove('pulo'); void b.offsetWidth; b.classList.add('pulo');
 }
 function remover(i) { delete carrinho[i]; atualizar(); }
+
+/* =========================================================
+   MÓDULO 1B — ADICIONAR, DETALHES DO PRATO E ETAPA DE BEBIDAS
+   ========================================================= */
+const medida = p => p.medida || (p.gramas ? p.gramas + 'g' : '');
+const nomeMed = p => p.nome.trim() + (medida(p) ? ' ' + medida(p) : '');
+let ultimoAdd = null;
+
+function abrirModal(id) { $(id).hidden = false; document.body.classList.add('trava'); }
+function fecharModais() { $$('.modal').forEach(m => m.hidden = true); document.body.classList.remove('trava'); }
+$$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-fechar]')) fecharModais(); }));
+addEventListener('keydown', e => { if (e.key === 'Escape') { fecharModais(); gaveta(false); } });
+
+/* Botão "Adicionar": coloca na sacola. O painel "Seu pedido tem..." abre só no 1º item;
+   depois disso a barra da sacola pulsa e o cliente segue escolhendo sem interrupção. */
+let sacolaJaAbriu = false;
+function adicionar(i) {
+  fecharModais();
+  ultimoAdd = i; add(i);
+  if (!sacolaJaAbriu) { sacolaJaAbriu = true; gaveta(true); }
+}
+
+/* Aviso final: só aparece ao enviar o pedido se não houver nenhuma bebida */
+$('#sb-sim').onclick = () => { fecharModais(); disparar(); };
+$('#sb-bebida').onclick = () => {                     // volta ao cardápio já filtrado em Bebidas
+  fecharModais(); gaveta(false);
+  $('#filtros [data-cat="bebidas"]').click();
+  $('#cardapio').scrollIntoView({ behavior: 'smooth' });
+};
+
+/* Modal do prato (clique na foto): preencha detalhe / ingredientes / acompanha no CARDAPIO */
+function detalhe(i) {
+  const p = CARDAPIO[i];
+  const f = $('#mp-foto'); f.className = 'foto ' + p.cat;
+  f.innerHTML = `<span>${ICONES[p.cat]}</span>` + (p.foto ? `<img src="${p.foto}" alt="${p.nome}" onerror="this.remove()">` : '');
+  $('#mp-nome').textContent = p.nome.trim();
+  $('#mp-med').textContent = medida(p) ? 'Porção: ' + medida(p) : '';
+  $('#mp-preco').textContent = R(p.preco);
+  const blocos = [['Sobre o prato', p.detalhe], ['Ingredientes', p.ingredientes], ['Acompanha', p.acompanha]].filter(b => b[1]);
+  $('#mp-detalhes').innerHTML = blocos.length ? blocos.map(([t, x]) => `<h4>${t}</h4><p>${x}</p>`).join('') : `<p>${p.desc}</p>`;
+  $('#mp-add').onclick = () => adicionar(i);
+  abrirModal('#modal-prato');
+}
 
 let limparTimer;
 $('#limpar').onclick = e => {
@@ -428,7 +506,7 @@ function montarMensagem() {
   linhas.push(`*Endereço:* ${end}`);
   if (val('#f-ref')) linhas.push(`*Referência:* ${val('#f-ref')}`);
   linhas.push('', '*Itens:*');
-  ids().forEach(i => { const p = CARDAPIO[i]; linhas.push(`• ${carrinho[i]}x ${p.nome.trim()} (${R(p.preco * carrinho[i])})`); });
+  ids().forEach(i => { const p = CARDAPIO[i]; linhas.push(`• ${carrinho[i]}x ${nomeMed(p)} (${R(p.preco * carrinho[i])})`); });
   linhas.push('', `*Subtotal:* ${R(subtotal())}`);
   if (cupom) linhas.push(`*Cupom ${cupom.codigo}:* -${R(desconto())}`);
   linhas.push(`*Total parcial dos itens:* ${R(totalParcial())}`);
@@ -441,9 +519,15 @@ function montarMensagem() {
   return linhas.join('\n');
 }
 
+const temBebida = () => !CARDAPIO.some(p => p.cat === 'bebidas') || ids().some(i => CARDAPIO[i].cat === 'bebidas');
 function enviar() {
   if (enviando) return;
   if (!validar()) return;
+  if (!temBebida()) { abrirModal('#modal-sem-bebida'); return; }   // "Você não escolheu nenhuma bebida..."
+  disparar();
+}
+function disparar() {
+  if (enviando) return;
   enviando = true;
   const b = $('#btn-enviar'); b.disabled = true; b.textContent = 'Abrindo WhatsApp...';
   window.open(`${zap}?text=${encodeURIComponent(montarMensagem())}`, '_blank');
@@ -462,17 +546,22 @@ function atualizar() {
   if (cupom && cupom.min && subtotal() < cupom.min) { const c = cupom.codigo; cupom = null; msgCupom(`O cupom ${c} foi removido: exige pedido mínimo de ${R(CUPONS[c].min)}.`); }
 
   $('#fab').classList.toggle('visivel', qtd > 0);
-  $('#fab-txt').textContent = `${qtd} ${qtd === 1 ? 'item' : 'itens'} • ${R(totalParcial())}`;
+  document.body.classList.toggle('com-sacola', qtd > 0);
+  $('#fab-qtd').textContent = qtd;
+  $('#fab-txt').textContent = `${qtd} ${qtd === 1 ? 'item' : 'itens'} na sacola`;
+  $('#fab-valor').textContent = R(totalParcial());
+  $('#pedido-tem').textContent = qtd ? `Seu pedido tem ${qtd} ${qtd === 1 ? 'item' : 'itens'}` : '';
 
   $('#lista').innerHTML = lista.length ? lista.map(i => `
-    <div class="linha">
-      <div><strong>${CARDAPIO[i].nome}</strong><span>${R(CARDAPIO[i].preco * carrinho[i])}</span></div>
+    <div class="linha ${i == ultimoAdd ? 'novo' : ''}">
+      <div><strong>${CARDAPIO[i].nome}</strong>${medida(CARDAPIO[i]) ? `<em class="med">${medida(CARDAPIO[i])}</em>` : ''}<span>${R(CARDAPIO[i].preco * carrinho[i])}</span></div>
       <div class="linha-ac">
         <div class="qtd"><button onclick="add(${i},-1)" aria-label="Menos">−</button><b>${carrinho[i]}</b><button onclick="add(${i},1)" aria-label="Mais">+</button></div>
         <button class="remover" onclick="remover(${i})">Remover</button>
       </div>
     </div>`).join('') : '<p class="vazio">Seu carrinho está vazio. Escolha um prato no cardápio.</p>';
   $('#limpar').hidden = !lista.length;
+  ultimoAdd = null;                                   // o realce do item novo só vale uma vez
 
   $('#cupom-form').hidden = !!cupom;
   $('#cupom-ativo').hidden = !cupom;
@@ -482,7 +571,7 @@ function atualizar() {
   if (cupom) { $('#r-desc-nome').textContent = `Cupom ${cupom.codigo}`; $('#r-desc').textContent = '−' + R(desconto()); }
   $('#total').textContent = R(totalParcial());
   atualizarTroco();
-  if (!qtd) gaveta(false);
+  if (!qtd) { sacolaJaAbriu = false; gaveta(false); }   // sacola vazia: o próximo pedido volta a abrir no 1º item
 }
 function gaveta(abrir) {
   $('#gaveta').classList.toggle('aberta', abrir);

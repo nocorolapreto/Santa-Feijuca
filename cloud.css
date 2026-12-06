@@ -132,7 +132,7 @@ h1, h2, h3, h4 { font-family: var(--titulo); line-height: 1.15; }
 /* =========================================================
    SACOLA / CHECKOUT
    ========================================================= */
-.fab { position: fixed; right: 20px; bottom: 20px; z-index: 150; display: flex; align-items: center; gap: 10px; background: var(--vinho-escuro); color: var(--gema); border: 2px solid var(--gema); padding: 13px 20px; border-radius: 50px; font-weight: 700; box-shadow: 0 10px 28px rgba(0, 0, 0, .35); opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity .3s, transform .3s; }
+.fab { position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 520px; margin: 0 auto; z-index: 150; display: flex; align-items: center; gap: 14px; background: var(--vinho-escuro); color: var(--gema); border: 2px solid var(--gema); padding: 14px 22px; border-radius: 50px; font-weight: 700; text-align: left; box-shadow: 0 12px 32px rgba(0, 0, 0, .4); opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity .3s, transform .3s; }
 .fab.visivel { opacity: 1; transform: none; pointer-events: auto; }
 .fundo { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); z-index: 190; opacity: 0; pointer-events: none; transition: opacity .3s; }
 .fundo.aberta { opacity: 1; pointer-events: auto; }
@@ -291,3 +291,46 @@ fieldset { border: 0; min-width: 0; }
 .insta { display: inline-flex; align-items: center; gap: 8px; }
 .insta svg { transition: transform .3s; }
 .insta:hover svg { transform: scale(1.2) rotate(-8deg); }
+
+/* ===== SACOLA EM DESTAQUE ===== */
+.fab-ico { position: relative; font-size: 1.6rem; line-height: 1; }
+.fab-ico b { position: absolute; top: -9px; right: -13px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 50px; background: var(--gema); color: var(--vinho-escuro); font-size: .78rem; display: grid; place-items: center; }
+.fab-meio { flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
+.fab-meio strong { font-size: 1.05rem; }
+.fab-meio small { font-size: .8rem; font-weight: 600; color: var(--feijao-claro); }
+.fab-valor { font-family: var(--titulo); font-size: 1.3rem; }
+.fab.pulo { animation: destaque .9s; }
+@keyframes destaque { 40% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(244, 169, 0, .35), 0 12px 32px rgba(0, 0, 0, .4); } }
+body.com-sacola { padding-bottom: 92px; }
+body.trava { overflow: hidden; }
+.pedido-tem { font-family: var(--titulo); font-size: 1.3rem; font-weight: 800; color: var(--vinho); }
+.pedido-tem:empty { display: none; }
+.mais-itens { align-self: flex-start; }
+.linha.novo { animation: realce 1.6s ease-out; }
+.linha.sem-anim { animation: none; }
+@keyframes realce { from { background: var(--gema); } to { background: var(--creme-2); } }
+.med { display: block; font-style: normal; font-size: .8rem; color: var(--suave); }
+
+/* ===== GRAMAGEM E FOTO CLICÁVEL ===== */
+.med-tag { align-self: flex-start; background: var(--creme-2); border: 1px solid var(--feijao-claro); color: var(--feijao); font-size: .78rem; font-weight: 700; padding: 2px 12px; border-radius: 50px; margin-bottom: 10px; }
+.foto[role="button"] { cursor: pointer; }
+.foto[role="button"]::after { content: "Ver detalhes"; position: absolute; right: 12px; bottom: 12px; background: rgba(26, 2, 6, .7); color: var(--creme); font-size: .75rem; font-weight: 600; padding: 4px 12px; border-radius: 50px; }
+
+/* ===== MODAIS (detalhes do prato e bebidas) ===== */
+.modal { position: fixed; inset: 0; z-index: 250; background: rgba(0, 0, 0, .6); display: flex; align-items: center; justify-content: center; padding: 16px; animation: entrada .3s both; }
+.modal[hidden] { display: none; }
+.modal-caixa { position: relative; width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; background: var(--creme); border: 1.5px solid var(--feijao-claro); border-radius: 22px; box-shadow: 0 30px 60px rgba(0, 0, 0, .4); }
+.modal-x { position: absolute; top: 12px; right: 12px; z-index: 3; width: 36px; height: 36px; border-radius: 50%; background: var(--vinho); color: var(--gema); font-size: 1.1rem; }
+.modal-caixa .foto { height: 260px; }
+.modal-corpo { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.modal-corpo h3 { font-size: 1.6rem; color: var(--vinho); }
+.modal-corpo h4 { font-size: 1.05rem; color: var(--vinho); margin-top: 6px; }
+.modal-corpo p { color: var(--suave); white-space: pre-line; }
+.mp-med { font-weight: 700; color: var(--feijao) !important; }
+.mp-med:empty { display: none; }
+.modal-corpo .rodape-prato { margin-top: 8px; }
+.modal-corpo .btn { width: 100%; text-align: center; }
+#modal-sem-bebida .modal-corpo { padding-top: 28px; }
+#modal-sem-bebida h3 { padding-right: 40px; }
+#sb-bebida { align-self: center; font-size: .9rem; }
+@media (max-width: 480px) { .fab { left: 10px; right: 10px; padding: 12px 18px; } }
